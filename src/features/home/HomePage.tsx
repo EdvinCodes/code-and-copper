@@ -1,5 +1,6 @@
 import { ArrowRight } from 'lucide-react'
 import { Link } from 'react-router'
+import { Quiz } from '../../components/Quiz.tsx'
 import { SafetyBanner } from '../../components/SafetyBanner.tsx'
 import { DATA_VERIFIED_AT } from '../../data/meta.ts'
 import { useHistory } from '../../stores/history.ts'
@@ -60,8 +61,9 @@ export function HomePage() {
           Empieza por lo que no conoces
         </h1>
         <p className="mt-3 text-base leading-relaxed text-muted">
-          Cada pantalla dice primero para qué sirve y qué significa cada dato. Los números siguen la
-          norma española, contrastados el {DATA_VERIFIED_AT}. Funciona sin cobertura.
+          En esta pantalla aprendes qué son el voltio, el amperio, el vatio y el ohmio, y eliges por
+          dónde seguir. Los números siguen la norma española, contrastados el {DATA_VERIFIED_AT}.
+          Funciona sin cobertura.
         </p>
       </header>
       <section className="flex flex-col gap-3">
@@ -107,6 +109,7 @@ export function HomePage() {
           </ul>
         )}
       </section>
+      <Quiz topic="units" />
       <SafetyBanner />
     </div>
   )

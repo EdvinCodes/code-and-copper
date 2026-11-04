@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { PageIntro } from '../../components/Guide.tsx'
+import { Quiz } from '../../components/Quiz.tsx'
 import { Tabs } from '../../components/Tabs.tsx'
 import { ARSENAL, ARSENAL_TABS, type Priority } from '../../data/arsenal.ts'
 import { useArsenal } from '../../stores/arsenal.ts'
@@ -23,9 +24,8 @@ export function ArsenalPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <PageIntro kicker="Qué hace falta tener" title="La lista del banco, el maletín y el frío">
         <p>
-          Marca lo que ya tienes. {done} de {items.length} en esta pestaña. Se queda guardado en
-          este dispositivo. Empieza por el banco: es lo que puedes montar en casa antes de ir a una
-          obra.
+          En esta pantalla aprendes qué comprar primero para el banco de casa. Marca lo que ya
+          tienes. {done} de {items.length} en esta pestaña. Se queda guardado en este dispositivo.
         </p>
       </PageIntro>
       <Tabs
@@ -67,6 +67,7 @@ export function ArsenalPage() {
           </li>
         ))}
       </ul>
+      <Quiz topic="arsenal" />
     </div>
   )
 }

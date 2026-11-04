@@ -4,6 +4,7 @@ import { ExplainAsDev } from '../../../components/ExplainAsDev.tsx'
 import { Formula } from '../../../components/Formula.tsx'
 import { Note, PageIntro, Step, UnitCards } from '../../../components/Guide.tsx'
 import { NumberField } from '../../../components/NumberField.tsx'
+import { Quiz } from '../../../components/Quiz.tsx'
 import { SafetyBanner } from '../../../components/SafetyBanner.tsx'
 import { Segmented } from '../../../components/Segmented.tsx'
 import { ShareButton } from '../../../components/ShareButton.tsx'
@@ -102,252 +103,254 @@ export function CablePage() {
   const preset = form.preset === 'libre' ? null : circuitById(form.preset)
 
   return (
-    <div className="mx-auto grid max-w-5xl gap-4 lg:grid-cols-2">
-      <div className="flex min-w-0 flex-col gap-4">
-        <PageIntro kicker="Qué cable poner" title="Sección, caída y automático">
-          <p>
-            Sirve para saber el grosor del cable y el automático que lo protege. Un cable fino en
-            una línea larga se calienta y, además, al final llega menos tensión de la que salió del
-            cuadro.
-          </p>
-          <UnitCards />
-        </PageIntro>
-        <ShareButton title="Sección de cable · Code & Copper" />
-        <Step n={1} title="Qué vas a alimentar">
-          <Note>
-            En una vivienda los circuitos ya tienen nombre: C1 son las luces, C2 los enchufes
-            normales, C3 la cocina. Elige uno y la calculadora rellena lo que pide la norma. «Libre»
-            es cuando no es un circuito de casa.
-          </Note>
-          <div className="grid min-w-0 grid-cols-2 gap-2">
-            <button
-              type="button"
-              aria-pressed={form.preset === 'libre'}
-              className={`min-h-16 rounded-xl border px-3 text-left ${form.preset === 'libre' ? 'border-copper bg-copper-deep text-white' : 'border-line bg-surface'}`}
-              onClick={() => patch({ preset: 'libre' })}
-            >
-              <span className="block font-semibold">Libre</span>
-              <span className="block text-sm opacity-80">Yo pongo los datos</span>
-            </button>
-            {HOUSING_CIRCUITS.map((circuit) => (
+    <div className="mx-auto flex max-w-5xl flex-col gap-6">
+      <div className="grid gap-4 lg:grid-cols-2">
+        <div className="flex min-w-0 flex-col gap-4">
+          <PageIntro kicker="Qué cable poner" title="Sección, caída y automático">
+            <p>
+              En esta pantalla aprendes a elegir el grosor del cable y el automático que lo protege.
+              Un cable fino en una línea larga se calienta y, además, al final llega menos tensión.
+            </p>
+            <UnitCards />
+          </PageIntro>
+          <ShareButton title="Sección de cable · Code & Copper" />
+          <Step n={1} title="Qué vas a alimentar">
+            <Note>
+              En una vivienda los circuitos ya tienen nombre: C1 son las luces, C2 los enchufes
+              normales, C3 la cocina. Elige uno y la calculadora rellena lo que pide la norma.
+              «Libre» es cuando no es un circuito de casa.
+            </Note>
+            <div className="grid min-w-0 grid-cols-2 gap-2">
               <button
-                key={circuit.id}
                 type="button"
-                aria-pressed={form.preset === circuit.id}
-                className={`min-h-16 rounded-xl border px-3 text-left ${form.preset === circuit.id ? 'border-copper bg-copper-deep text-white' : 'border-line bg-surface'}`}
-                onClick={() => patch({ preset: circuit.id })}
+                aria-pressed={form.preset === 'libre'}
+                className={`min-h-16 rounded-xl border px-3 text-left ${form.preset === 'libre' ? 'border-copper bg-copper-deep text-white' : 'border-line bg-surface'}`}
+                onClick={() => patch({ preset: 'libre' })}
               >
-                <span className="block font-semibold">{circuit.id}</span>
-                <span className="block text-sm opacity-80">{circuit.name}</span>
+                <span className="block font-semibold">Libre</span>
+                <span className="block text-sm opacity-80">Yo pongo los datos</span>
               </button>
-            ))}
-          </div>
-          <Note>
-            {preset
-              ? `${preset.name}. ${preset.powerNote ?? `La norma cuenta ${preset.powerW} W en cada toma.`} Cable mínimo ${preset.sectionMm2} mm²${preset.breakerA ? ` y automático de ${preset.breakerA} A` : ''}.`
-              : 'Sin circuito de vivienda. Tú indicas la potencia, los metros y si es alumbrado, fuerza o el coche.'}
-          </Note>
-          <Segmented
-            label="Qué quieres saber"
-            value={form.mode}
-            onChange={(mode) => patch({ mode })}
-            options={[
-              { value: 'design', label: 'Qué comprar' },
-              { value: 'verify', label: 'Si lo instalado vale' },
-            ]}
-          />
-        </Step>
-        <Step n={2} title="Una fase o tres">
-          <Note>
-            Monofásica es lo normal de un piso: una fase y el neutro, {VOLTAGE.mono} V. Trifásica
-            son tres fases, {VOLTAGE.tri} V entre ellas. La ves en talleres, comunidades y en
-            algunos cargadores de coche o aerotermias grandes. Si dudas en una vivienda, es
-            monofásica.
-          </Note>
-          <Segmented
-            label="Tipo de suministro"
-            value={form.system}
-            onChange={(system) => patch({ system })}
-            options={[
-              { value: 'mono', label: `Piso, ${VOLTAGE.mono} V` },
-              { value: 'tri', label: `Taller, ${VOLTAGE.tri} V` },
-            ]}
-          />
-        </Step>
-        <Step n={3} title="Cuánto consume y qué lejos está">
-          <Note>
-            La potencia (W) sale de la pegatina del aparato. 1000 W son 1 kW. La intensidad (A) es
-            la corriente: si ya la tienes medida con la pinza, úsala. La longitud es solo la ida,
-            desde el cuadro hasta el aparato, en metros.
-          </Note>
-          <Segmented
-            label="Qué dato tienes"
-            value={form.entry}
-            onChange={(entry) => patch({ entry })}
-            options={[
-              { value: 'power', label: 'Potencia, W' },
-              { value: 'current', label: 'Corriente, A' },
-            ]}
-          />
-          {form.entry === 'power' ? (
-            <>
+              {HOUSING_CIRCUITS.map((circuit) => (
+                <button
+                  key={circuit.id}
+                  type="button"
+                  aria-pressed={form.preset === circuit.id}
+                  className={`min-h-16 rounded-xl border px-3 text-left ${form.preset === circuit.id ? 'border-copper bg-copper-deep text-white' : 'border-line bg-surface'}`}
+                  onClick={() => patch({ preset: circuit.id })}
+                >
+                  <span className="block font-semibold">{circuit.id}</span>
+                  <span className="block text-sm opacity-80">{circuit.name}</span>
+                </button>
+              ))}
+            </div>
+            <Note>
+              {preset
+                ? `${preset.name}. ${preset.powerNote ?? `La norma cuenta ${preset.powerW} W en cada toma.`} Cable mínimo ${preset.sectionMm2} mm²${preset.breakerA ? ` y automático de ${preset.breakerA} A` : ''}.`
+                : 'Sin circuito de vivienda. Tú indicas la potencia, los metros y si es alumbrado, fuerza o el coche.'}
+            </Note>
+            <Segmented
+              label="Qué quieres saber"
+              value={form.mode}
+              onChange={(mode) => patch({ mode })}
+              options={[
+                { value: 'design', label: 'Qué comprar' },
+                { value: 'verify', label: 'Si lo instalado vale' },
+              ]}
+            />
+          </Step>
+          <Step n={2} title="Una fase o tres">
+            <Note>
+              Monofásica es lo normal de un piso: una fase y el neutro, {VOLTAGE.mono} V. Trifásica
+              son tres fases, {VOLTAGE.tri} V entre ellas. La ves en talleres, comunidades y en
+              algunos cargadores de coche o aerotermias grandes. Si dudas en una vivienda, es
+              monofásica.
+            </Note>
+            <Segmented
+              label="Tipo de suministro"
+              value={form.system}
+              onChange={(system) => patch({ system })}
+              options={[
+                { value: 'mono', label: `Piso, ${VOLTAGE.mono} V` },
+                { value: 'tri', label: `Taller, ${VOLTAGE.tri} V` },
+              ]}
+            />
+          </Step>
+          <Step n={3} title="Cuánto consume y qué lejos está">
+            <Note>
+              La potencia (W) sale de la pegatina del aparato. 1000 W son 1 kW. La intensidad (A) es
+              la corriente: si ya la tienes medida con la pinza, úsala. La longitud es solo la ida,
+              desde el cuadro hasta el aparato, en metros.
+            </Note>
+            <Segmented
+              label="Qué dato tienes"
+              value={form.entry}
+              onChange={(entry) => patch({ entry })}
+              options={[
+                { value: 'power', label: 'Potencia, W' },
+                { value: 'current', label: 'Corriente, A' },
+              ]}
+            />
+            {form.entry === 'power' ? (
+              <>
+                <Segmented
+                  label="Unidad"
+                  value={form.powerUnit}
+                  onChange={(powerUnit) => patch({ powerUnit })}
+                  options={[
+                    { value: 'W', label: 'Vatios' },
+                    { value: 'kW', label: 'Kilovatios' },
+                  ]}
+                />
+                <NumberField
+                  label="Potencia"
+                  value={form.power}
+                  unit={form.powerUnit}
+                  hint="Ejemplo: un horno suele estar entre 2000 y 3500 W."
+                  onChange={(power) => patch({ power })}
+                />
+              </>
+            ) : (
+              <NumberField
+                label="Corriente"
+                value={form.current}
+                unit="A"
+                hint="Es lo que marca la pinza amperimétrica con el aparato en marcha."
+                onChange={(current) => patch({ current })}
+              />
+            )}
+            <NumberField
+              label="Metros de cable, solo la ida"
+              value={form.length}
+              unit="m"
+              onChange={(length) => patch({ length })}
+            />
+            {form.mode === 'verify' ? (
+              <NumberField
+                label="Cable que ya está puesto"
+                value={form.section}
+                unit="mm²"
+                hint="El grosor escrito en la cubierta: 1,5, 2,5, 4, 6…"
+                onChange={(section) => patch({ section })}
+              />
+            ) : null}
+          </Step>
+          <details className="panel min-w-0 p-4">
+            <summary className="min-h-12 cursor-pointer text-lg font-semibold">
+              Cómo va instalado el cable
+            </summary>
+            <div className="mt-3 flex flex-col gap-3">
+              <Note>
+                Si no tocas esto, se calcula como un cable de cobre bajo tubo en una pared, a la
+                sombra y a 40 °C. Es el caso habitual de una vivienda.
+              </Note>
+              <NumberField
+                label="Factor de potencia"
+                value={form.cosPhi}
+                hint="Déjalo en 0,9 si no lo conoces. En un circuito de vivienda, la norma usa 1 porque es el caso en el que más tensión se pierde."
+                onChange={(cosPhi) => patch({ cosPhi })}
+              />
               <Segmented
-                label="Unidad"
-                value={form.powerUnit}
-                onChange={(powerUnit) => patch({ powerUnit })}
+                label="De qué es el cable"
+                value={form.material}
+                onChange={(material) => patch({ material })}
                 options={[
-                  { value: 'W', label: 'Vatios' },
-                  { value: 'kW', label: 'Kilovatios' },
+                  { value: 'Cu', label: 'Cobre, lo normal' },
+                  { value: 'Al', label: 'Aluminio' },
                 ]}
               />
-              <NumberField
-                label="Potencia"
-                value={form.power}
-                unit={form.powerUnit}
-                hint="Ejemplo: un horno suele estar entre 2000 y 3500 W."
-                onChange={(power) => patch({ power })}
+              <Segmented
+                label="Hasta qué temperatura aguanta el aislante"
+                value={form.material === 'Al' ? 'XLPE' : form.insulation}
+                onChange={(insulation) => patch({ insulation })}
+                options={[
+                  { value: 'PVC', label: 'PVC o Z1, 70 °C' },
+                  { value: 'XLPE', label: 'XLPE, 90 °C' },
+                ]}
               />
-            </>
-          ) : (
-            <NumberField
-              label="Corriente"
-              value={form.current}
-              unit="A"
-              hint="Es lo que marca la pinza amperimétrica con el aparato en marcha."
-              onChange={(current) => patch({ current })}
-            />
-          )}
-          <NumberField
-            label="Metros de cable, solo la ida"
-            value={form.length}
-            unit="m"
-            onChange={(length) => patch({ length })}
-          />
-          {form.mode === 'verify' ? (
-            <NumberField
-              label="Cable que ya está puesto"
-              value={form.section}
-              unit="mm²"
-              hint="El grosor escrito en la cubierta: 1,5, 2,5, 4, 6…"
-              onChange={(section) => patch({ section })}
-            />
-          ) : null}
-        </Step>
-        <details className="panel min-w-0 p-4">
-          <summary className="min-h-12 cursor-pointer text-lg font-semibold">
-            Cómo va instalado el cable
-          </summary>
-          <div className="mt-3 flex flex-col gap-3">
-            <Note>
-              Si no tocas esto, se calcula como un cable de cobre bajo tubo en una pared, a la
-              sombra y a 40 °C. Es el caso habitual de una vivienda.
-            </Note>
-            <NumberField
-              label="Factor de potencia"
-              value={form.cosPhi}
-              hint="Déjalo en 0,9 si no lo conoces. En un circuito de vivienda, la norma usa 1 porque es el caso en el que más tensión se pierde."
-              onChange={(cosPhi) => patch({ cosPhi })}
-            />
-            <Segmented
-              label="De qué es el cable"
-              value={form.material}
-              onChange={(material) => patch({ material })}
-              options={[
-                { value: 'Cu', label: 'Cobre, lo normal' },
-                { value: 'Al', label: 'Aluminio' },
-              ]}
-            />
-            <Segmented
-              label="Hasta qué temperatura aguanta el aislante"
-              value={form.material === 'Al' ? 'XLPE' : form.insulation}
-              onChange={(insulation) => patch({ insulation })}
-              options={[
-                { value: 'PVC', label: 'PVC o Z1, 70 °C' },
-                { value: 'XLPE', label: 'XLPE, 90 °C' },
-              ]}
-            />
-            <Segmented
-              label="Por dónde pasa"
-              value={form.method}
-              onChange={(method) => patch({ method })}
-              options={Object.entries(METHODS).map(([value, label]) => ({
-                value: value as CableForm['method'],
-                label: `${value}. ${label}`,
-              }))}
-            />
-            <NumberField
-              label="Temperatura del sitio"
-              value={form.ambient}
-              unit="°C"
-              hint="40 °C si va por dentro. 25 °C si el tubo va enterrado."
-              onChange={(ambient) => patch({ ambient })}
-            />
-            <Segmented
-              label="Va solo o junto a otros cables"
-              value={form.grouping}
-              onChange={(grouping) => patch({ grouping })}
-              options={(Object.keys(GROUPING) as CableForm['grouping'][]).map((value) => ({
-                value,
-                label:
-                  value === 'bundled'
-                    ? 'Juntos en el mismo tubo'
-                    : value === 'wallLayer'
-                      ? 'En fila sobre la pared'
-                      : value === 'ceilingLayer'
-                        ? 'Bajo el techo'
-                        : value === 'perforatedTray'
-                          ? 'Bandeja perforada'
-                          : 'Bandeja de escalera',
-              }))}
-            />
-            <NumberField
-              label="Cuántos circuitos van juntos"
-              value={form.circuits}
-              hint="Si van varios cables cargados en el mismo tubo, cada uno aguanta menos."
-              onChange={(circuits) => patch({ circuits })}
-            />
-            <button
-              type="button"
-              aria-pressed={form.solar}
-              className={`min-h-12 rounded-xl border px-3 text-left ${form.solar ? 'bg-copper-deep text-white' : 'border-line bg-surface sun:border-2'}`}
-              onClick={() => patch({ solar: !form.solar })}
-            >
-              {form.solar ? 'Le da el sol directo' : 'Va a la sombra'}
-            </button>
-            <Segmented
-              label="Qué lo protege"
-              value={form.protection}
-              onChange={(protection) => patch({ protection })}
-              options={[
-                { value: 'pia', label: 'Automático del cuadro' },
-                { value: 'gg', label: 'Fusible' },
-              ]}
-            />
-            <Segmented
-              label="Qué límite de caída usar"
-              value={form.lineId}
-              onChange={(lineId) => patch({ lineId, preset: 'libre' })}
-              options={VOLTAGE_DROP_LIMITS.map((item) => ({
-                value: item.id,
-                label: `${item.pct} %. ${item.label}`,
-              }))}
-            />
-            <Segmented
-              label="Qué tipo de aparato es"
-              value={form.load}
-              onChange={(load) => patch({ load })}
-              options={[
-                { value: 'resistiva', label: 'Resistencia o luces' },
-                { value: 'general', label: 'Uso general' },
-                { value: 'motor', label: 'Motor' },
-                { value: 'descarga', label: 'Lámparas de descarga' },
-                { value: 've', label: 'Cargador de coche' },
-              ]}
-            />
-          </div>
-        </details>
+              <Segmented
+                label="Por dónde pasa"
+                value={form.method}
+                onChange={(method) => patch({ method })}
+                options={Object.entries(METHODS).map(([value, label]) => ({
+                  value: value as CableForm['method'],
+                  label: `${value}. ${label}`,
+                }))}
+              />
+              <NumberField
+                label="Temperatura del sitio"
+                value={form.ambient}
+                unit="°C"
+                hint="40 °C si va por dentro. 25 °C si el tubo va enterrado."
+                onChange={(ambient) => patch({ ambient })}
+              />
+              <Segmented
+                label="Va solo o junto a otros cables"
+                value={form.grouping}
+                onChange={(grouping) => patch({ grouping })}
+                options={(Object.keys(GROUPING) as CableForm['grouping'][]).map((value) => ({
+                  value,
+                  label:
+                    value === 'bundled'
+                      ? 'Juntos en el mismo tubo'
+                      : value === 'wallLayer'
+                        ? 'En fila sobre la pared'
+                        : value === 'ceilingLayer'
+                          ? 'Bajo el techo'
+                          : value === 'perforatedTray'
+                            ? 'Bandeja perforada'
+                            : 'Bandeja de escalera',
+                }))}
+              />
+              <NumberField
+                label="Cuántos circuitos van juntos"
+                value={form.circuits}
+                hint="Si van varios cables cargados en el mismo tubo, cada uno aguanta menos."
+                onChange={(circuits) => patch({ circuits })}
+              />
+              <button
+                type="button"
+                aria-pressed={form.solar}
+                className={`min-h-12 rounded-xl border px-3 text-left ${form.solar ? 'bg-copper-deep text-white' : 'border-line bg-surface sun:border-2'}`}
+                onClick={() => patch({ solar: !form.solar })}
+              >
+                {form.solar ? 'Le da el sol directo' : 'Va a la sombra'}
+              </button>
+              <Segmented
+                label="Qué lo protege"
+                value={form.protection}
+                onChange={(protection) => patch({ protection })}
+                options={[
+                  { value: 'pia', label: 'Automático del cuadro' },
+                  { value: 'gg', label: 'Fusible' },
+                ]}
+              />
+              <Segmented
+                label="Qué límite de caída usar"
+                value={form.lineId}
+                onChange={(lineId) => patch({ lineId, preset: 'libre' })}
+                options={VOLTAGE_DROP_LIMITS.map((item) => ({
+                  value: item.id,
+                  label: `${item.pct} %. ${item.label}`,
+                }))}
+              />
+              <Segmented
+                label="Qué tipo de aparato es"
+                value={form.load}
+                onChange={(load) => patch({ load })}
+                options={[
+                  { value: 'resistiva', label: 'Resistencia o luces' },
+                  { value: 'general', label: 'Uso general' },
+                  { value: 'motor', label: 'Motor' },
+                  { value: 'descarga', label: 'Lámparas de descarga' },
+                  { value: 've', label: 'Cargador de coche' },
+                ]}
+              />
+            </div>
+          </details>
+        </div>
+        <Result form={form} result={result} />
       </div>
-      <Result form={form} result={result} />
+      <Quiz topic="cable" />
     </div>
   )
 }

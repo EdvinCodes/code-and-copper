@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { PageIntro } from '../../components/Guide.tsx'
+import { Quiz } from '../../components/Quiz.tsx'
 import { Sheet } from '../../components/Sheet.tsx'
 import { PANEL_MODULES, type PanelModule, SCHEMATICS } from '../../data/panel.ts'
 
@@ -9,8 +10,8 @@ export function PanelPage() {
     <div className="mx-auto flex max-w-5xl flex-col gap-5">
       <PageIntro kicker="La caja de la entrada" title="Qué hay en el cuadro y para qué">
         <p>
-          El cuadro corta, protege y reparte. Pulsa cada aparato. La ficha dice qué hace, cómo se
-          cablea y en qué se parece a una pieza de un programa, por si vienes de ahí.
+          En esta pantalla aprendes el orden del cuadro: el general, el diferencial y el automático
+          de cada circuito. Pulsa cada aparato. La ficha dice qué hace y cómo se cablea.
         </p>
       </PageIntro>
       <div className="overflow-x-auto rounded-2xl border border-line bg-zinc-900 p-4 sun:border-2 sun:bg-zinc-100">
@@ -60,6 +61,7 @@ export function PanelPage() {
           </article>
         ))}
       </div>
+      <Quiz topic="panel" />
       <Sheet open={open !== null} title={open?.name ?? ''} onClose={() => setOpen(null)}>
         {open ? (
           <div className="flex flex-col gap-3 text-sm">

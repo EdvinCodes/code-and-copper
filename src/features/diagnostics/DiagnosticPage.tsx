@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router'
 import { PageIntro } from '../../components/Guide.tsx'
+import { Quiz } from '../../components/Quiz.tsx'
 import { SafetyBanner } from '../../components/SafetyBanner.tsx'
 import { AC_START, AC_TREE } from '../../data/diagnostics/ac.ts'
 import { BREAKER, BREAKER_START } from '../../data/diagnostics/breaker.ts'
@@ -38,8 +39,8 @@ export function DiagnosticPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <PageIntro kicker="Cuando algo ha saltado" title="Responde y te digo el siguiente paso">
         <p>
-          No es una lista de causas. Es una pregunta cada vez. Atrás solo deshace tu respuesta, no
-          toca la instalación. Si vas a medir sin tensión, primero las cinco reglas.
+          En esta pantalla aprendes qué comprobar antes de medir y cómo distinguir un salto al
+          momento de uno que tarda. Atrás solo deshace tu respuesta, no toca la instalación.
         </p>
       </PageIntro>
       <article className="rounded-2xl border border-amber-700 bg-amber-950/40 p-4 sun:border-2 sun:bg-amber-50">
@@ -55,6 +56,7 @@ export function DiagnosticPage() {
       ) : (
         <CaseList />
       )}
+      <Quiz topic="diagnostic" />
       <SafetyBanner />
     </div>
   )

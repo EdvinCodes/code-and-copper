@@ -4,6 +4,7 @@ import { ExplainAsDev } from '../../../components/ExplainAsDev.tsx'
 import { Formula } from '../../../components/Formula.tsx'
 import { PageIntro, UnitCards } from '../../../components/Guide.tsx'
 import { NumberField } from '../../../components/NumberField.tsx'
+import { Quiz } from '../../../components/Quiz.tsx'
 import { SafetyBanner } from '../../../components/SafetyBanner.tsx'
 import { Segmented } from '../../../components/Segmented.tsx'
 import { ShareButton } from '../../../components/ShareButton.tsx'
@@ -94,8 +95,8 @@ export function OhmPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <PageIntro kicker="La base" title="Voltio, amperio, ohmio y vatio">
         <p>
-          Son cuatro números de la misma cosa. Escribes dos y salen los otros dos. Los dos últimos
-          que toques mandan; los otros se recalculan.
+          En esta pantalla aprendes a pasar de dos datos a los otros dos. Son cuatro números de la
+          misma cosa. Los dos últimos que toques mandan; los otros se recalculan.
         </p>
         <UnitCards />
         <p>El ohmio (Ω) es lo que frena el paso. Más ohmios, menos corriente a la misma tensión.</p>
@@ -173,6 +174,7 @@ export function OhmPage() {
         módulo del vector; la activa es la parte que hace trabajo y la reactiva, la que se devuelve
         cada ciclo.
       </ExplainAsDev>
+      <Quiz topic="units" />
       <SafetyBanner />
     </div>
   )

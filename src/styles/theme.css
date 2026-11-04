@@ -1,35 +1,46 @@
 @import "tailwindcss";
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/outfit";
 
 @custom-variant sun (&:where([data-theme="sun"], [data-theme="sun"] *));
 
 :root {
   color-scheme: dark;
-  --bg: #020617;
-  --surface: #18181b;
-  --surface-2: #09090b;
-  --text: #fafafa;
-  --muted: #d4d4d8;
-  --line: #52525b;
-  --copper: #e8a15a;
-  --copper-deep: #b87333;
-  --shadow: 0 16px 40px rgb(0 0 0 / 0.35);
+  --bg: #0b1020;
+  --surface: #161b2e;
+  --surface-2: #101628;
+  --text: #f7f4ef;
+  --muted: #c9c6d1;
+  --line: #3a4260;
+  --copper: #ff8a3d;
+  --copper-deep: #ff6a1a;
+  --ok: #3ddc97;
+  --info: #5ee7f0;
+  --danger: #ff5d73;
+  --on-accent: #ffffff;
+  --shadow: 0 18px 40px rgb(5 8 20 / 0.45);
 }
 
 [data-theme="sun"] {
   color-scheme: light;
-  --bg: #f4efe6;
-  --surface: #fffdf8;
-  --surface-2: #fff4e6;
-  --text: #1c1917;
-  --muted: #44403c;
-  --line: #a8a29e;
-  --copper: #9a3412;
-  --copper-deep: #7c2d12;
-  --shadow: 0 10px 24px rgb(0 0 0 / 0.08);
+  --bg: #f7f3ec;
+  --surface: #fffdf9;
+  --surface-2: #fff4e8;
+  --text: #1a140f;
+  --muted: #4a4038;
+  --line: #c9b8a6;
+  --copper: #e85d04;
+  --copper-deep: #ff6a1a;
+  --ok: #047857;
+  --info: #0e7490;
+  --danger: #be123c;
+  --on-accent: #ffffff;
+  --shadow: 0 12px 28px rgb(80 40 10 / 0.08);
 }
 
 @theme inline {
-  --font-sans: "Segoe UI", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Fraunces Variable", Fraunces, Georgia, serif;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -39,6 +50,9 @@
   --color-line: var(--line);
   --color-copper: var(--copper);
   --color-copper-deep: var(--copper-deep);
+  --color-ok: var(--ok);
+  --color-info: var(--info);
+  --color-danger: var(--danger);
 }
 
 html,
@@ -50,27 +64,42 @@ body,
 body {
   margin: 0;
   background:
-    radial-gradient(900px 420px at 0% -10%, rgb(184 115 51 / 0.28), transparent 60%),
-    radial-gradient(700px 380px at 100% 0%, rgb(79 163 224 / 0.12), transparent 55%), var(--bg);
+    radial-gradient(880px 420px at 0% -8%, rgb(255 106 26 / 0.22), transparent 58%),
+    radial-gradient(640px 360px at 100% 0%, rgb(94 231 240 / 0.1), transparent 52%), var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
+  font-size: 18px;
+  line-height: 1.5;
   text-rendering: optimizeLegibility;
 }
 
 [data-theme="sun"] body {
   background:
-    radial-gradient(900px 420px at 0% -10%, rgb(184 115 51 / 0.2), transparent 60%), var(--bg);
+    radial-gradient(880px 420px at 0% -8%, rgb(255 106 26 / 0.16), transparent 58%), var(--bg);
+}
+
+h1,
+h2,
+.font-display {
+  font-family: var(--font-display);
+  font-weight: 620;
+  letter-spacing: -0.03em;
 }
 
 .panel {
-  border: 1px solid color-mix(in srgb, var(--line) 80%, var(--copper));
-  border-radius: 1.25rem;
-  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  border: 1px solid var(--line);
+  border-radius: 1.35rem;
+  background: var(--surface);
   box-shadow: var(--shadow);
 }
 
 .panel-lesson {
-  border-left: 4px solid var(--copper-deep);
+  border-top: 4px solid var(--copper-deep);
+}
+
+.bg-copper-deep,
+.on-accent {
+  color: var(--on-accent);
 }
 
 button,
@@ -96,7 +125,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--copper);
+  outline: 3px solid var(--copper-deep);
   outline-offset: 2px;
 }
 
@@ -106,23 +135,19 @@ dialog.sheet {
   margin: auto auto 0;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 1.25rem 1.25rem 0 0;
+  border-radius: 1.35rem 1.35rem 0 0;
   background: var(--surface);
   color: var(--text);
   box-shadow: var(--shadow);
 }
 
 dialog.sheet::backdrop {
-  background: rgb(0 0 0 / 0.62);
+  background: rgb(8 10 20 / 0.72);
 }
 
 @media (min-width: 768px) {
   dialog.sheet {
     margin: auto;
-    border-radius: 1.25rem;
+    border-radius: 1.35rem;
   }
-}
-
-[data-theme="sun"] dialog.sheet {
-  border-width: 2px;
 }

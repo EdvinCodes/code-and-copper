@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { Link } from 'react-router'
 import { PageIntro } from '../../components/Guide.tsx'
+import { Quiz } from '../../components/Quiz.tsx'
 import { CABLE_TYPES, PE_RULES } from '../../data/cables.ts'
 import { CONDUCTOR_COLORS, KNX_COLORS } from '../../data/colors.ts'
 import { ELECTRIFICATION, EV_STEPS, HOUSING_CIRCUITS } from '../../data/itcBt25.ts'
@@ -34,8 +35,9 @@ export function CheatsPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-5">
       <PageIntro kicker="Para mirar, no para calcular" title="Tablas que se consultan en la obra">
         <p>
-          Colores de cada cable, qué circuito es el de la cocina, qué gas lleva un split y qué
-          trámite pide Canarias. Busca por una palabra normal: luces, tierra, coche, boletín.
+          En esta pantalla aprendes los colores de fase, neutro y tierra, y qué cable corresponde a
+          cada circuito de una vivienda. Busca por una palabra normal: luces, tierra, coche,
+          boletín.
         </p>
       </PageIntro>
       <input
@@ -60,6 +62,7 @@ export function CheatsPage() {
         </section>
       ) : null}
       {visible.rules ? <Rules /> : null}
+      <Quiz topic="cheats" />
     </div>
   )
 }

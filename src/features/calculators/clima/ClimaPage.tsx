@@ -3,6 +3,7 @@ import { useSearchParams } from 'react-router'
 import { ExplainAsDev } from '../../../components/ExplainAsDev.tsx'
 import { Note, PageIntro } from '../../../components/Guide.tsx'
 import { NumberField } from '../../../components/NumberField.tsx'
+import { Quiz } from '../../../components/Quiz.tsx'
 import { SafetyBanner } from '../../../components/SafetyBanner.tsx'
 import { Segmented } from '../../../components/Segmented.tsx'
 import { ShareButton } from '../../../components/ShareButton.tsx'
@@ -97,9 +98,8 @@ export function ClimaPage() {
     <div className="mx-auto flex max-w-3xl flex-col gap-4">
       <PageIntro kicker="Aire y agua" title="Si el equipo llega y si está rindiendo">
         <p>
-          Primero, una estimación de cuántos vatios de frío pide una habitación. Después, con el
-          equipo en marcha, si el aire sale lo bastante más frío que el que entra. No sustituye el
-          cálculo completo de un proyecto.
+          En esta pantalla aprendes a estimar el frío de una habitación y a leer si el equipo está
+          rindiendo. No sustituye el cálculo completo de un proyecto.
         </p>
       </PageIntro>
       <ShareButton title="Clima · Code & Copper" />
@@ -136,6 +136,7 @@ export function ClimaPage() {
         entra. En una mezcla con deslizamiento hay dos temperaturas de saturación a la misma
         presión. El recalentamiento usa el rocío y el subenfriamiento, la burbuja.
       </ExplainAsDev>
+      <Quiz topic="clima" />
       <SafetyBanner />
     </div>
   )

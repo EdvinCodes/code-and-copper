@@ -75,13 +75,13 @@ function NavList({ compact }: { compact: boolean }) {
               aria-current={active ? 'page' : undefined}
               className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 text-xs font-medium ${
                 compact ? 'flex-col py-1' : 'justify-start px-3 text-sm'
-              } ${active ? 'bg-copper-deep text-white' : 'text-muted hover:bg-surface'}`}
+              } ${active ? 'bg-copper-deep on-accent' : 'text-muted hover:bg-surface'}`}
             >
               <Icon aria-hidden="true" className="size-5 shrink-0" />
               <span className={compact ? 'max-w-full truncate' : 'flex flex-col'}>
                 <span>{item.label}</span>
                 {compact ? null : (
-                  <span className={`text-xs ${active ? 'text-white/80' : 'text-muted'}`}>
+                  <span className={`text-xs ${active ? 'opacity-80' : 'text-muted'}`}>
                     {item.hint}
                   </span>
                 )}
@@ -161,7 +161,9 @@ export function AppShell() {
       </a>
       <header className="sticky top-0 z-30 flex h-14 items-center justify-between gap-3 border-b border-line bg-bg/95 px-4 backdrop-blur">
         <Link to="/" className="min-w-0">
-          <span className="block truncate text-base font-semibold tracking-tight">{APP_NAME}</span>
+          <span className="font-display block truncate text-lg font-semibold tracking-tight">
+            {APP_NAME}
+          </span>
           <span className="block truncate text-xs text-copper">{APP_TAGLINE}</span>
         </Link>
         <div className="flex items-center gap-1">
