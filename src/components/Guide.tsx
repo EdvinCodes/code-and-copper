@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react'
+import { type ReactNode, useState } from 'react'
 
 export function PageIntro({
   kicker,
@@ -10,10 +10,10 @@ export function PageIntro({
   children: ReactNode
 }) {
   return (
-    <header className="panel panel-lesson p-5">
-      <p className="text-sm font-semibold tracking-wide text-copper uppercase">{kicker}</p>
-      <h1 className="mt-1 text-3xl font-semibold tracking-tight">{title}</h1>
-      <div className="mt-3 space-y-2 text-base leading-relaxed text-muted">{children}</div>
+    <header>
+      <p className="text-sm font-semibold text-copper">{kicker}</p>
+      <h1 className="mt-1 text-3xl font-bold tracking-tight">{title}</h1>
+      <div className="mt-2 max-w-2xl space-y-2 text-base text-muted">{children}</div>
     </header>
   )
 }
@@ -41,29 +41,43 @@ export function UnitCards() {
     {
       symbol: 'V',
       name: 'Voltio',
-      text: 'La presión con la que empuja la red. En un piso de España son 230 V. No es 110.',
+      text: 'La presión de la red. En un piso de España son 230 V.',
     },
     {
       symbol: 'A',
       name: 'Amperio',
-      text: 'Cuánta corriente pasa por el cable. El automático salta si te pasas de su número.',
+      text: 'Lo que circula. Si te pasas del número del automático, corta.',
     },
     {
       symbol: 'W',
       name: 'Vatio',
-      text: 'La potencia. Está en la pegatina del aparato: un horno puede poner 2000 W.',
+      text: 'Lo que hace el aparato. Sale en la pegatina. 1000 W son 1 kW.',
     },
   ]
+  const [open, setOpen] = useState(units[0]?.symbol ?? 'V')
+  const selected = units.find((unit) => unit.symbol === open) ?? units[0]
   return (
-    <dl className="grid gap-2 sm:grid-cols-3">
-      {units.map((unit) => (
-        <div key={unit.symbol} className="rounded-2xl bg-surface-2 p-3">
-          <dt className="font-semibold">
-            <span className="text-copper">{unit.symbol}</span> · {unit.name}
-          </dt>
-          <dd className="mt-1 text-sm leading-relaxed text-muted">{unit.text}</dd>
-        </div>
-      ))}
-    </dl>
+    <div>
+      <div className="grid grid-cols-3 gap-2">
+        {units.map((unit) => {
+          const active = unit.symbol === open
+          return (
+            <button
+              key={unit.symbol}
+              type="button"
+              aria-pressed={active}
+              className={`min-h-16 rounded-2xl border px-2 text-center ${
+                active ? 'border-copper bg-copper-deep' : 'border-line bg-surface-2'
+              }`}
+              onClick={() => setOpen(unit.symbol)}
+            >
+              <span className="block text-lg font-bold">{unit.symbol}</span>
+              <span className="block text-xs">{unit.name}</span>
+            </button>
+          )
+        })}
+      </div>
+      {selected ? <p className="mt-3 text-base text-muted">{selected.text}</p> : null}
+    </div>
   )
 }

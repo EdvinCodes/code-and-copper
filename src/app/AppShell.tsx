@@ -73,7 +73,7 @@ function NavList({ compact }: { compact: boolean }) {
             <NavLink
               to={item.to}
               aria-current={active ? 'page' : undefined}
-              className={`flex min-h-12 items-center justify-center gap-2 rounded-xl px-2 text-xs font-medium ${
+              className={`flex min-h-12 items-center justify-center gap-2 rounded-2xl px-2 text-xs font-semibold ${
                 compact ? 'flex-col py-1' : 'justify-start px-3 text-sm'
               } ${active ? 'bg-copper-deep on-accent' : 'text-muted hover:bg-surface'}`}
             >

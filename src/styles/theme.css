@@ -1,46 +1,45 @@
 @import "tailwindcss";
-@import "@fontsource-variable/fraunces";
 @import "@fontsource-variable/outfit";
 
 @custom-variant sun (&:where([data-theme="sun"], [data-theme="sun"] *));
 
 :root {
   color-scheme: dark;
-  --bg: #0b1020;
-  --surface: #161b2e;
-  --surface-2: #101628;
-  --text: #f7f4ef;
-  --muted: #c9c6d1;
-  --line: #3a4260;
-  --copper: #ff8a3d;
-  --copper-deep: #ff6a1a;
-  --ok: #3ddc97;
-  --info: #5ee7f0;
-  --danger: #ff5d73;
+  --bg: #0b1220;
+  --surface: #151c2c;
+  --surface-2: #1c2638;
+  --text: #f8fafc;
+  --muted: #b7c3d6;
+  --line: #2c3b52;
+  --copper: #7dd3fc;
+  --copper-deep: #2563eb;
+  --ok: #34d399;
+  --info: #38bdf8;
+  --danger: #fb7185;
   --on-accent: #ffffff;
-  --shadow: 0 18px 40px rgb(5 8 20 / 0.45);
+  --shadow: 0 10px 30px rgb(2 6 23 / 0.35);
 }
 
 [data-theme="sun"] {
   color-scheme: light;
-  --bg: #f7f3ec;
-  --surface: #fffdf9;
-  --surface-2: #fff4e8;
-  --text: #1a140f;
-  --muted: #4a4038;
-  --line: #c9b8a6;
-  --copper: #e85d04;
-  --copper-deep: #ff6a1a;
+  --bg: #f3f6fb;
+  --surface: #ffffff;
+  --surface-2: #e8eef8;
+  --text: #0f172a;
+  --muted: #475569;
+  --line: #d5deea;
+  --copper: #1d4ed8;
+  --copper-deep: #1d4ed8;
   --ok: #047857;
-  --info: #0e7490;
+  --info: #0369a1;
   --danger: #be123c;
   --on-accent: #ffffff;
-  --shadow: 0 12px 28px rgb(80 40 10 / 0.08);
+  --shadow: 0 8px 24px rgb(15 23 42 / 0.06);
 }
 
 @theme inline {
   --font-sans: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Fraunces Variable", Fraunces, Georgia, serif;
+  --font-display: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif;
   --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
@@ -63,49 +62,55 @@ body,
 
 body {
   margin: 0;
-  background:
-    radial-gradient(880px 420px at 0% -8%, rgb(255 106 26 / 0.22), transparent 58%),
-    radial-gradient(640px 360px at 100% 0%, rgb(94 231 240 / 0.1), transparent 52%), var(--bg);
+  background: var(--bg);
   color: var(--text);
   font-family: var(--font-sans);
-  font-size: 18px;
-  line-height: 1.5;
+  font-size: 17px;
+  line-height: 1.45;
   text-rendering: optimizeLegibility;
-}
-
-[data-theme="sun"] body {
-  background:
-    radial-gradient(880px 420px at 0% -8%, rgb(255 106 26 / 0.16), transparent 58%), var(--bg);
 }
 
 h1,
 h2,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 620;
+  font-weight: 700;
   letter-spacing: -0.03em;
 }
 
 .panel {
   border: 1px solid var(--line);
-  border-radius: 1.35rem;
+  border-radius: 1rem;
   background: var(--surface);
   box-shadow: var(--shadow);
 }
 
 .panel-lesson {
-  border-top: 4px solid var(--copper-deep);
+  border: 1px solid var(--line);
 }
 
 .bg-copper-deep,
-.on-accent {
+.bg-copper-deep :where(svg, span),
+.on-accent,
+.on-accent :where(svg, span) {
   color: var(--on-accent);
 }
 
 button,
 summary,
-a[href],
 [role="tab"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+button,
+button :where(svg),
+summary,
+summary :where(svg),
+a[href],
+a[href] :where(svg),
+[role="tab"],
+label:has(input) {
   cursor: pointer;
 }
 

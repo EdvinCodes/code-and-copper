@@ -1,9 +1,34 @@
-import { ArrowRight } from 'lucide-react'
+import { ArrowRight, Flame, Lightbulb, Plug } from 'lucide-react'
+import { useState } from 'react'
 import { Link } from 'react-router'
 import { Quiz } from '../../components/Quiz.tsx'
 import { SafetyBanner } from '../../components/SafetyBanner.tsx'
-import { DATA_VERIFIED_AT } from '../../data/meta.ts'
+import { formatNumber } from '../../engine/units.ts'
 import { useHistory } from '../../stores/history.ts'
+
+const scenes = [
+  {
+    id: 'luz',
+    name: 'Bombilla',
+    icon: Lightbulb,
+    watts: 60,
+    line: '60 W entre 230 V son muy pocos amperios. Por eso en un circuito de luces caben muchos puntos.',
+  },
+  {
+    id: 'horno',
+    name: 'Horno',
+    icon: Flame,
+    watts: 2000,
+    line: '2000 W entre 230 V son unos 8,7 A. Un automático de 10 A llega. El de la cocina grande va más sobrado.',
+  },
+  {
+    id: 'enchufe',
+    name: 'Enchufe a tope',
+    icon: Plug,
+    watts: 3680,
+    line: '230 V por 16 A son 3680 W. Ese es el tope de un enchufe normal de casa. Más carga, y el automático corta.',
+  },
+] as const
 
 const path = [
   {
@@ -51,21 +76,69 @@ const tools = [
 
 export function HomePage() {
   const entries = useHistory((state) => state.entries).slice(0, 5)
+  const [sceneId, setSceneId] = useState<(typeof scenes)[number]['id']>('enchufe')
+  const scene = scenes.find((item) => item.id === sceneId) ?? scenes[0]
+  if (!scene) return null
+  const volts = 230
+  const amps = scene.watts / volts
+  const fill = Math.min(amps / 16, 1)
   return (
     <div className="mx-auto flex max-w-3xl flex-col gap-6">
-      <header className="panel panel-lesson p-5">
-        <p className="text-sm font-semibold tracking-wide text-copper uppercase">
-          Para aprender y para la obra
-        </p>
-        <h1 className="mt-1 text-3xl font-semibold tracking-tight">
-          Empieza por lo que no conoces
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-muted">
-          En esta pantalla aprendes qué son el voltio, el amperio, el vatio y el ohmio, y eliges por
-          dónde seguir. Los números siguen la norma española, contrastados el {DATA_VERIFIED_AT}.
-          Funciona sin cobertura.
+      <header>
+        <h1 className="text-3xl font-bold tracking-tight">Pulsa y mira la cuenta</h1>
+        <p className="mt-2 text-muted">
+          Un piso en España empuja a 230 V. Elige un aparato y salen los amperios y los vatios.
         </p>
       </header>
+      <section className="panel p-4 sm:p-5">
+        <div className="grid grid-cols-3 gap-2">
+          {scenes.map((item) => {
+            const Icon = item.icon
+            const active = item.id === scene.id
+            return (
+              <button
+                key={item.id}
+                type="button"
+                aria-pressed={active}
+                className={`flex min-h-20 flex-col items-center justify-center gap-1 rounded-2xl border px-2 text-sm font-semibold ${
+                  active ? 'border-copper bg-copper-deep' : 'border-line bg-surface-2'
+                }`}
+                onClick={() => setSceneId(item.id)}
+              >
+                <Icon aria-hidden="true" className="size-5" />
+                {item.name}
+              </button>
+            )
+          })}
+        </div>
+        <dl className="mt-4 grid grid-cols-3 gap-2 text-center">
+          <div className="rounded-2xl bg-surface-2 p-3">
+            <dt className="text-xs text-muted">Voltio</dt>
+            <dd className="text-2xl font-bold">{volts}</dd>
+          </div>
+          <div className="rounded-2xl bg-surface-2 p-3">
+            <dt className="text-xs text-muted">Amperio</dt>
+            <dd className="text-2xl font-bold">{formatNumber(amps, 2)}</dd>
+          </div>
+          <div className="rounded-2xl bg-surface-2 p-3">
+            <dt className="text-xs text-muted">Vatio</dt>
+            <dd className="text-2xl font-bold">{formatNumber(scene.watts, 0)}</dd>
+          </div>
+        </dl>
+        <div className="mt-4">
+          <div className="flex justify-between text-xs text-muted">
+            <span>De un enchufe de 16 A</span>
+            <span>{formatNumber(fill * 100, 0)} %</span>
+          </div>
+          <div className="mt-2 h-3 overflow-hidden rounded-full bg-surface-2">
+            <div
+              className="h-full rounded-full bg-copper-deep"
+              style={{ width: `${fill * 100}%` }}
+            />
+          </div>
+        </div>
+        <p className="mt-4 text-base">{scene.line}</p>
+      </section>
       <section className="flex flex-col gap-3">
         <h2 className="text-lg font-semibold">Un orden para estudiar</h2>
         {path.map((item) => (
