@@ -1,13 +1,5 @@
 import { pack } from '../model.ts'
-
-const ex = {
-  prompt: 'Aplica la idea del tema a un caso corto de obra o de taller.',
-  steps: [
-    'Nombra el documento o el aparato que manda',
-    'Haz la comprobación antes de dar el trabajo por cerrado',
-  ],
-  result: 'El caso queda resuelto solo si la comprobación acompaña al montaje.',
-}
+import { exampleOf } from './examples.ts'
 
 function row(
   id: string,
@@ -30,7 +22,7 @@ function row(
       { term: c[0], text: c[1] },
     ],
     formulaIds,
-    example: ex,
+    example: exampleOf(id),
     mistakes: [facts[2], facts[5], 'Dar el trabajo por cerrado sin anotarlo.'],
     facts,
     whys,

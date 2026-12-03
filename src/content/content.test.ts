@@ -51,6 +51,8 @@ describe('currículo y temas', () => {
       }
       for (const formulaId of item.formulaIds)
         expect(formulaById(formulaId), formulaId).toBeDefined()
+      expect(item.example.prompt.startsWith('Aplica la idea')).toBe(false)
+      expect(item.example.steps.length).toBeGreaterThanOrEqual(2)
       const check = item.example.check
       if (!check) continue
       const solved = formulaById(check.formulaId)?.solve(check.unknown, check.known)

@@ -64,6 +64,20 @@ export const OBRA_TOOLS: ObraTool[] = [
     group: 'calcular',
   },
   {
+    id: 'placa',
+    title: 'Placa de tierra',
+    text: 'Aproximación de una placa. La medida real manda.',
+    href: '/obra/formula/placa',
+    group: 'calcular',
+  },
+  {
+    id: 'conductor-tierra',
+    title: 'Conductor enterrado',
+    text: 'Aproximación de un conductor horizontal.',
+    href: '/obra/formula/conductor-tierra',
+    group: 'calcular',
+  },
+  {
     id: 'icc',
     title: 'Cortocircuito mínimo',
     text: 'Método simplificado de la Guía-BT.',

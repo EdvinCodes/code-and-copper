@@ -350,15 +350,17 @@ export function ExamPage() {
         code="EX"
         kicker="Simulacro"
         title="Examen"
-        text="Preguntas del módulo, en otro orden. No son de una convocatoria oficial."
+        text="Preguntas de un módulo o de un curso entero, en otro orden. No son de una convocatoria oficial."
       />
       <label className="text-sm">
-        Módulo
+        Alcance
         <select
           className="mt-1 min-h-12 w-full border border-line px-2"
           value={code}
           onChange={(event) => setCode(event.target.value)}
         >
+          <option value="curso-1">1º curso completo</option>
+          <option value="curso-2">2º curso completo</option>
           {MODULES.map((item) => (
             <option key={item.code} value={item.code}>
               {item.code}. {item.title}
@@ -372,20 +374,30 @@ export function ExamPage() {
           checked={timed}
           onChange={(event) => setTimed(event.target.checked)}
         />
-        Con tiempo, 10 minutos
+        Con tiempo, {code.startsWith('curso') ? '20' : '10'} minutos
       </label>
       <button
         type="button"
         className="min-h-12 bg-copper-deep px-4 font-semibold"
         onClick={() => {
-          const questions = topicsByIds(module?.topicIds ?? []).flatMap((item) =>
+          const ids = code.startsWith('curso')
+            ? [
+                ...new Set(
+                  MODULES.filter((item) => item.course === (code === 'curso-1' ? 1 : 2)).flatMap(
+                    (item) => item.topicIds,
+                  ),
+                ),
+              ]
+            : (module?.topicIds ?? [])
+          const questions = topicsByIds(ids).flatMap((item) =>
             item.quiz.map((question) => ({ ...question, topicId: item.id })),
           )
-          const next = [...questions].sort(() => Math.random() - 0.5).slice(0, 10)
+          const count = code.startsWith('curso') ? 20 : 10
+          const next = [...questions].sort(() => Math.random() - 0.5).slice(0, count)
           setPaper(next)
           setPicked({})
           setDone(false)
-          setLeft(10 * 60)
+          setLeft((code.startsWith('curso') ? 20 : 10) * 60)
         }}
       >
         Empezar
