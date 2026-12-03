@@ -68,7 +68,7 @@ function CaseList() {
       {CASES.map((item) => (
         <Link
           key={item.id}
-          to={`/diagnostico/${item.id}`}
+          to={`/obra/averias/${item.id}`}
           className="min-h-16 rounded-2xl border border-line bg-surface p-4 sun:border-2"
         >
           <span className="font-semibold">{item.title}</span>
@@ -158,7 +158,7 @@ function Wizard({
         >
           Reiniciar
         </button>
-        <Link to="/diagnostico" className="inline-flex min-h-12 items-center px-2 text-muted">
+        <Link to="/obra/averias" className="inline-flex min-h-12 items-center px-2 text-muted">
           Otros casos
         </Link>
       </div>

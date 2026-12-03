@@ -2,7 +2,7 @@ import { z } from 'zod'
 import { GROUPING, type GroupingKind, METHODS, type MethodId } from '../../../data/ampacity.ts'
 import type { Insulation, SystemKind } from '../../../data/constants.ts'
 import { type LineId, type Material, VOLTAGE_DROP_LIMITS } from '../../../data/constants.ts'
-import { type CircuitId, HOUSING_CIRCUITS } from '../../../data/itcBt25.ts'
+import { type CircuitId, circuitById, HOUSING_CIRCUITS } from '../../../data/itcBt25.ts'
 import type { LoadKind, ProtectionKind } from '../../../engine/cable.ts'
 
 const presets = ['libre', ...HOUSING_CIRCUITS.map((item) => item.id)] as [
@@ -83,9 +83,39 @@ const schema = z.object({
   section: z.string().catch(defaultCableForm.section),
 })
 
+export function applyPreset(
+  current: CableForm,
+  preset: CableForm['preset'],
+  keepSection = false,
+): CableForm {
+  if (preset === 'libre') return { ...current, preset, entry: 'power' }
+  const circuit = circuitById(preset)
+  const next: CableForm = {
+    ...current,
+    preset,
+    lineId: circuit.lineId,
+    cosPhi: '1',
+    system: circuit.id === 'C13' ? current.system : 'mono',
+    section: keepSection ? current.section : String(circuit.sectionMm2).replace('.', ','),
+  }
+  if (circuit.id === 'C13') {
+    next.load = 've'
+    next.entry = 'power'
+    return next
+  }
+  if (circuit.breakerA !== null) {
+    next.entry = 'current'
+    next.current = String(circuit.breakerA)
+    next.load = 'general'
+  }
+  return next
+}
+
 export function formFromParams(params: URLSearchParams): CableForm {
   const parsed = schema.parse(Object.fromEntries(params.entries()))
-  return { ...parsed, solar: parsed.solar === '1' }
+  const form = { ...parsed, solar: parsed.solar === '1' }
+  if (form.preset === 'libre') return form
+  return applyPreset(form, form.preset, params.has('section'))
 }
 
 export function paramsFromForm(form: CableForm): URLSearchParams {

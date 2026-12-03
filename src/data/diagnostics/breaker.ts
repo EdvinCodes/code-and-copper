@@ -71,7 +71,7 @@ export const BREAKER: WizardNode[] = [
       'Reparte cargas o abre un circuito nuevo, con su sección.',
       'No cambies el PIA por otro mayor si el cable no da la Iz.',
     ],
-    links: [{ to: '/calc/seccion', label: 'Calcular la sección del circuito nuevo' }],
+    links: [{ to: '/obra/seccion', label: 'Calcular la sección del circuito nuevo' }],
   },
   {
     id: 'b-borna',

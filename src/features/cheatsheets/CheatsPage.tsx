@@ -27,6 +27,7 @@ export function CheatsPage() {
       knx: show('knx bus ets domótica', KNX_FACTS.map((item) => item.title).join(' ')),
       gases: show('gases refrigerante r32 r410a r290 vacío abocardado', 'refrigerante'),
       rules: show('normativa canarias rebt rite boletín', 'decreto trámite'),
+      ratings: show('ip ik protección envolvente golpes', 'grado de protección'),
     }
   }, [query])
   const any = Object.values(visible).some(Boolean)
@@ -56,14 +57,41 @@ export function CheatsPage() {
         <section className="flex flex-col gap-3">
           <h2 className="text-2xl font-semibold">Gases</h2>
           <RefrigerantPanel />
-          <Link to="/calc/clima" className="min-h-12 text-copper">
+          <Link to="/obra/clima" className="min-h-12 text-copper">
             Abrir la calculadora de clima
           </Link>
         </section>
       ) : null}
+      {visible.ratings ? <Ratings /> : null}
       {visible.rules ? <Rules /> : null}
       <Quiz topic="cheats" />
     </div>
+  )
+}
+
+const IP_CODE = [
+  ['IP20', 'Dedos fuera. Interior seco, el grado habitual de un mecanismo.'],
+  ['IP44', 'Chorro de agua desde cualquier dirección. Exterior protegido y cuartos húmedos.'],
+  ['IP65', 'Polvo y chorro de agua. Cajas a la intemperie.'],
+  ['IK07', 'Un golpe de 2 julios. Mecanismos de vivienda, UNE-EN 62262.'],
+  ['IK10', 'Un golpe de 20 julios. Donde el cuadro puede recibir un impacto fuerte.'],
+]
+
+function Ratings() {
+  return (
+    <section className="flex flex-col gap-3">
+      <h2 className="text-2xl font-semibold">IP e IK</h2>
+      <p className="text-muted">
+        El primer código es la IEC 60529 (UNE-EN 60529): sólidos y agua. El segundo, la IEC 62262:
+        energía del golpe. No son mínimos del REBT; son la lectura del número que trae el aparato.
+      </p>
+      {IP_CODE.map(([code, text]) => (
+        <article key={code} className="rounded-2xl border border-line bg-surface p-4">
+          <h3 className="mono font-semibold">{code}</h3>
+          <p className="text-sm text-muted">{text}</p>
+        </article>
+      ))}
+    </section>
   )
 }
 

@@ -48,7 +48,7 @@ export const AC_TREE: WizardNode[] = [
       'Revisa el PIA y el diferencial del circuito de aire, normalmente el C9.',
       'Sigue el cable de interconexión: un empalme flojo deja la exterior muda.',
     ],
-    links: [{ to: '/chuletas', label: 'Ver el C9 en la ITC-BT-25' }],
+    links: [{ to: '/obra/consultar', label: 'Ver el C9 en la ITC-BT-25' }],
   },
   {
     id: 'a-condensador',
@@ -79,7 +79,7 @@ export const AC_TREE: WizardNode[] = [
       'Busca aceite en abocardados, válvulas y soldaduras.',
     ],
     measurements: ['Salto térmico de aire y, si hay tomas, recalentamiento y subenfriamiento.'],
-    links: [{ to: '/calc/clima', label: 'Abrir salto térmico y SH/SC' }],
+    links: [{ to: '/obra/clima', label: 'Abrir salto térmico y SH/SC' }],
   },
   {
     id: 'a-hielo',
@@ -89,7 +89,7 @@ export const AC_TREE: WizardNode[] = [
       'Filtro, turbina y batería primero.',
       'Si el caudal es bueno y sigue helando, falta gas o el expansor no regula. No añadas refrigerante a ciegas.',
     ],
-    links: [{ to: '/calc/clima', label: 'Comprobar el salto' }],
+    links: [{ to: '/obra/clima', label: 'Comprobar el salto' }],
   },
   {
     id: 'a-goteo',

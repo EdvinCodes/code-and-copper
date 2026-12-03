@@ -67,7 +67,7 @@ export function OhmPage() {
 
   useEffect(() => {
     if (!('values' in solved)) return
-    const href = `/calc/ohm?${search.toString()}`
+    const href = `/obra/ohm?${search.toString()}`
     const timer = window.setTimeout(() => {
       addHistory({
         kind: 'ohm',

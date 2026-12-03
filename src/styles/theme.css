@@ -1,46 +1,52 @@
 @import "tailwindcss";
-@import "@fontsource-variable/outfit";
+@import "@fontsource-variable/ibm-plex-sans";
+@import "@fontsource/ibm-plex-mono/latin-400.css";
+@import "@fontsource/ibm-plex-mono/latin-600.css";
 
 @custom-variant sun (&:where([data-theme="sun"], [data-theme="sun"] *));
 
 :root {
   color-scheme: dark;
-  --bg: #0b1220;
-  --surface: #151c2c;
-  --surface-2: #1c2638;
-  --text: #f8fafc;
-  --muted: #b7c3d6;
-  --line: #2c3b52;
-  --copper: #7dd3fc;
-  --copper-deep: #2563eb;
+  --bg: #0a1628;
+  --surface: #0f1f36;
+  --surface-2: #132844;
+  --text: #e6f1ff;
+  --muted: #9fb4cc;
+  --line: #1e3a5f;
+  --copper: #67e8f9;
+  --copper-deep: #22d3ee;
   --ok: #34d399;
   --info: #38bdf8;
   --danger: #fb7185;
-  --on-accent: #ffffff;
-  --shadow: 0 10px 30px rgb(2 6 23 / 0.35);
+  --warn: #fbbf24;
+  --on-accent: #0a1628;
+  --grid: rgb(34 211 238 / 0.07);
+  --shadow: none;
 }
 
 [data-theme="sun"] {
   color-scheme: light;
-  --bg: #f3f6fb;
+  --bg: #f5f9fc;
   --surface: #ffffff;
-  --surface-2: #e8eef8;
-  --text: #0f172a;
-  --muted: #475569;
-  --line: #d5deea;
-  --copper: #1d4ed8;
-  --copper-deep: #1d4ed8;
+  --surface-2: #e7f0f6;
+  --text: #0a1628;
+  --muted: #3d5270;
+  --line: #c5d5e4;
+  --copper: #0369a1;
+  --copper-deep: #0369a1;
   --ok: #047857;
   --info: #0369a1;
   --danger: #be123c;
+  --warn: #b45309;
   --on-accent: #ffffff;
-  --shadow: 0 8px 24px rgb(15 23 42 / 0.06);
+  --grid: rgb(3 105 161 / 0.08);
+  --shadow: none;
 }
 
 @theme inline {
-  --font-sans: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit Variable", Outfit, ui-sans-serif, system-ui, sans-serif;
-  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --font-sans: "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "IBM Plex Sans Variable", "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Consolas, monospace;
   --color-bg: var(--bg);
   --color-surface: var(--surface);
   --color-surface-2: var(--surface-2);
@@ -52,6 +58,7 @@
   --color-ok: var(--ok);
   --color-info: var(--info);
   --color-danger: var(--danger);
+  --color-warn: var(--warn);
 }
 
 html,
@@ -62,31 +69,77 @@ body,
 
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(to right, var(--grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
+  background-size: 28px 28px;
   color: var(--text);
   font-family: var(--font-sans);
   font-size: 17px;
   line-height: 1.45;
-  text-rendering: optimizeLegibility;
 }
 
 h1,
 h2,
+h3,
 .font-display {
   font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.03em;
+  font-weight: 650;
+  letter-spacing: -0.02em;
 }
 
-.panel {
-  border: 1px solid var(--line);
-  border-radius: 1rem;
-  background: var(--surface);
-  box-shadow: var(--shadow);
+.mono,
+.math {
+  font-family: var(--font-mono);
 }
 
-.panel-lesson {
+.panel,
+.plate {
+  position: relative;
   border: 1px solid var(--line);
+  border-radius: 2px;
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+}
+
+.plate::before,
+.plate::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 10px;
+  border-color: var(--copper-deep);
+  border-style: solid;
+}
+
+.plate::before {
+  top: -1px;
+  left: -1px;
+  border-width: 2px 0 0 2px;
+}
+
+.plate::after {
+  right: -1px;
+  bottom: -1px;
+  border-width: 0 2px 2px 0;
+}
+
+.cota {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--copper);
+}
+
+.cota::after {
+  content: "";
+  height: 1px;
+  flex: 1;
+  background: var(--line);
 }
 
 .bg-copper-deep,
@@ -123,6 +176,7 @@ select,
 textarea {
   font: inherit;
   color: inherit;
+  background: var(--bg);
 }
 
 button {
@@ -130,7 +184,7 @@ button {
 }
 
 :focus-visible {
-  outline: 3px solid var(--copper-deep);
+  outline: 2px solid var(--copper-deep);
   outline-offset: 2px;
 }
 
@@ -140,19 +194,34 @@ dialog.sheet {
   margin: auto auto 0;
   padding: 0;
   border: 1px solid var(--line);
-  border-radius: 1.35rem 1.35rem 0 0;
+  border-radius: 2px 2px 0 0;
   background: var(--surface);
   color: var(--text);
-  box-shadow: var(--shadow);
 }
 
 dialog.sheet::backdrop {
-  background: rgb(8 10 20 / 0.72);
+  background: rgb(10 22 40 / 0.72);
 }
 
 @media (min-width: 768px) {
   dialog.sheet {
     margin: auto;
-    border-radius: 1.35rem;
+    border-radius: 2px;
+  }
+}
+
+@media print {
+  .no-print {
+    display: none;
+  }
+
+  body {
+    background: #fff;
+    color: #0a1628;
+    font-size: 11pt;
+  }
+
+  main {
+    padding: 0;
   }
 }

@@ -17,15 +17,15 @@ export default defineConfig({
         name: 'Code & Copper',
         short_name: 'Code&Copper',
         description:
-          'Copiloto de campo y estudio del integrador: REBT, clima y diagnóstico. Normativa española.',
+          'Aula del ciclo de sistemas electrotécnicos y chuleta de obra. Normativa española, sin conexión.',
         lang: 'es',
         dir: 'ltr',
         display: 'standalone',
         orientation: 'portrait',
         start_url: base,
         scope: base,
-        theme_color: '#020617',
-        background_color: '#020617',
+        theme_color: '#0A1628',
+        background_color: '#0A1628',
         icons: [
           { src: 'pwa-64x64.png', sizes: '64x64', type: 'image/png' },
           { src: 'pwa-192x192.png', sizes: '192x192', type: 'image/png' },
@@ -38,10 +38,10 @@ export default defineConfig({
           },
         ],
         shortcuts: [
-          { name: 'Sección de cable', short_name: 'Sección', url: `${base}calc/seccion` },
-          { name: 'Ley de Ohm', short_name: 'Ohm', url: `${base}calc/ohm` },
-          { name: 'Clima', short_name: 'Clima', url: `${base}calc/clima` },
-          { name: 'Diagnóstico', short_name: 'Averías', url: `${base}diagnostico` },
+          { name: 'Sección de cable', short_name: 'Sección', url: `${base}obra/seccion` },
+          { name: 'Ley de Ohm', short_name: 'Ohm', url: `${base}obra/ohm` },
+          { name: 'Clima', short_name: 'Clima', url: `${base}obra/clima` },
+          { name: 'Diagnóstico', short_name: 'Averías', url: `${base}obra/averias` },
         ],
       },
       workbox: {

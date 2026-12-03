@@ -32,13 +32,23 @@ export const IN_FORCE = [
     detail: 'RD 552/2019, junto con la UNE-EN 378, para refrigerantes inflamables como el R290.',
   },
   { name: 'Trabajos sin tensión', detail: 'RD 614/2001. Las cinco reglas de oro.' },
+  {
+    name: 'Acceso a la red',
+    detail:
+      'RD 1062/2026, de 27 de noviembre (BOE-A-2026-24924). Agiliza el acceso y la capacidad de autoconsumo industrial. No cambia el cuadro de una vivienda.',
+  },
+  {
+    name: 'Conexión a la red de transporte o distribución',
+    detail:
+      'RD 1064/2026, de 27 de noviembre (BOE-A-2026-24926). Requisitos de las instalaciones que se conectan a esas redes. No es el reglamento de baja tensión de una vivienda.',
+  },
 ] as const
 
 export const PENDING_RULES = [
   {
     name: 'Nuevo REBT',
     detail:
-      'Consulta europea desde julio de 2025. No está publicado. El borrador habla de diferencial tipo A en lugar de AC, protector de sobretensiones obligatorio y una ITC de corriente continua y baterías. Nada de eso obliga todavía.',
+      'A noviembre de 2026 sigue sin publicarse (TRIS 2025/0417/ES). El texto que obliga es el RD 842/2002 consolidado a 3 de septiembre de 2025. El borrador habla de diferencial tipo A, sobretensiones y una ITC de corriente continua. Nada de eso obliga todavía.',
   },
   {
     name: 'Nuevo real decreto de gases',

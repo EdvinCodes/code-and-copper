@@ -15,7 +15,7 @@ import { circuitById, HOUSING_CIRCUITS } from '../../../data/itcBt25.ts'
 import { type CableInput, designCable } from '../../../engine/cable.ts'
 import { formatNumber, parseDecimal } from '../../../engine/units.ts'
 import { useHistory } from '../../../stores/history.ts'
-import { type CableForm, formFromParams, paramsFromForm } from './cableQuery.ts'
+import { applyPreset, type CableForm, formFromParams, paramsFromForm } from './cableQuery.ts'
 
 const statusText = {
   ok: 'Se puede hacer así',
@@ -68,7 +68,7 @@ export function CablePage() {
 
   useEffect(() => {
     if (!result.ok || result.sectionFinal === null || result.dropPercent === null) return
-    const href = `/calc/seccion?${paramsFromForm(form).toString()}`
+    const href = `/obra/seccion?${paramsFromForm(form).toString()}`
     const title = `Cable ${formatNumber(result.sectionFinal, 1)} mm²`
     const summary = `${formatNumber(result.ib, 2)} A · ΔU ${formatNumber(result.dropPercent, 2)} %`
     const timer = window.setTimeout(() => addHistory({ kind: 'cable', title, summary, href }), 800)
@@ -88,13 +88,10 @@ export function CablePage() {
       ) {
         next.ambient = '40'
       }
-      if (partial.preset && partial.preset !== 'libre') {
-        const circuit = circuitById(partial.preset)
-        next.lineId = circuit.lineId
-        next.cosPhi = '1'
-        next.section = String(circuit.sectionMm2).replace('.', ',')
+      if (partial.preset) return applyPreset(next, partial.preset)
+      if (next.preset !== 'libre' && next.preset !== 'C13') {
         next.system = 'mono'
-        if (circuit.id === 'C13') next.load = 've'
+        if (partial.entry) next.entry = 'current'
       }
       return next
     })
@@ -165,6 +162,12 @@ export function CablePage() {
               algunos cargadores de coche o aerotermias grandes. Si dudas en una vivienda, es
               monofásica.
             </Note>
+            {preset && preset.id !== 'C13' ? (
+              <Note>
+                Este circuito de vivienda se calcula en monofásica. La corriente de diseño es la del
+                automático, {preset.breakerA} A, no la potencia que hubiera quedado escrita antes.
+              </Note>
+            ) : null}
             <Segmented
               label="Tipo de suministro"
               value={form.system}

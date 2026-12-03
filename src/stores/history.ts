@@ -5,7 +5,7 @@ import { persist } from 'zustand/middleware'
 const entrySchema = z.object({
   id: z.string(),
   at: z.number(),
-  kind: z.enum(['cable', 'ohm', 'clima']),
+  kind: z.enum(['cable', 'ohm', 'clima', 'formula']),
   title: z.string(),
   summary: z.string(),
   href: z.string(),

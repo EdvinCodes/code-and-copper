@@ -58,7 +58,7 @@ export const DIFFERENTIAL: WizardNode[] = [
     measurements: [
       'Aislamiento sin tensión y sin receptores, a 500 V DC, entre fase-tierra, neutro-tierra y fase-neutro. El mínimo de una instalación hasta 500 V es 0,5 MΩ. Una instalación sana da cientos.',
     ],
-    links: [{ to: '/chuletas', label: 'Ver el mínimo de aislamiento' }],
+    links: [{ to: '/obra/consultar', label: 'Ver el mínimo de aislamiento' }],
   },
   {
     id: 'd-propio',

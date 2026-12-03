@@ -40,6 +40,6 @@ export const useSettings = create<SettingsState>()(
 export function applyTheme(theme: 'dark' | 'sun'): void {
   if (theme === 'sun') document.documentElement.dataset.theme = 'sun'
   else delete document.documentElement.dataset.theme
-  const color = theme === 'sun' ? '#ffffff' : '#020617'
+  const color = theme === 'sun' ? '#F5F9FC' : '#0A1628'
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color)
 }

@@ -82,7 +82,7 @@ export function ClimaPage() {
 
   useEffect(() => {
     if (!entry) return
-    const href = `/calc/clima?${paramsFromForm(form).toString()}`
+    const href = `/obra/clima?${paramsFromForm(form).toString()}`
     const timer = window.setTimeout(
       () => addHistory({ kind: 'clima', title: entry.title, summary: entry.summary, href }),
       800,

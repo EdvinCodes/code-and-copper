@@ -1,0 +1,588 @@
+import { ask, topic } from '../model.ts'
+
+const no = [
+  'No es el documento del caso',
+  'Eso es de otro oficio',
+  'Contradice el criterio del tema',
+] as [string, string, string]
+
+export const topics0518 = [
+  topic({
+    id: '0518-1',
+    title: 'Replantea instalaciones y redes eléctricas',
+    idea: 'Replantear es pasar del plano al edificio: marcar por dónde va el tubo, dónde queda el cuadro y si el hueco cabe.',
+    definitions: [
+      {
+        term: 'Replanteo',
+        text: 'Marcar en la obra el trazado y los equipos antes de romper o fijar.',
+      },
+      { term: 'Cota', text: 'Una medida escrita que dice a qué distancia está un punto.' },
+      {
+        term: 'Plano de planta',
+        text: 'La vista desde arriba. Ahí se ve el recorrido de los tubos.',
+      },
+    ],
+    formulaIds: [],
+    example: {
+      prompt:
+        'El plano dice que el cuadro queda a 1,5 m del suelo y el tubo baja por el tabique de la puerta.',
+      steps: [
+        'Mides 1,5 m y marcas el centro del cuadro',
+        'Compruebas que el tabique existe y no es un pilar',
+      ],
+      result: 'Si no cabe, se anota y se cambia el plano antes de empotrar.',
+    },
+    mistakes: [
+      'Empezar a rozar sin mirar si el plano y la obra coinciden.',
+      'Olvidar puertas, ventanas y bajantes.',
+      'No dejar constancia de un cambio de trazado.',
+    ],
+    quiz: [
+      ask(
+        'Replantear es…',
+        'Marcar en la obra lo que dice el plano',
+        no,
+        'Primero se marca, después se rompe.',
+        1,
+      ),
+      ask(
+        'La planta de un plano se mira…',
+        'Desde arriba',
+        no,
+        'La planta es la vista superior.',
+        2,
+      ),
+      ask(
+        'Si el hueco del cuadro no cabe, lo correcto es…',
+        'Parar y anotar el cambio',
+        no,
+        'Un cambio sin anotar se pierde.',
+        3,
+      ),
+      ask('Una cota es…', 'Una distancia escrita', no, 'La cota evita medir a ojo.', 4),
+      ask(
+        'El replanteo se hace…',
+        'Antes de fijar tubos y mecanismos',
+        no,
+        'Si fijas primero, el plano ya no manda.',
+        5,
+      ),
+      ask(
+        'Un tabique que en la obra es un pilar implica…',
+        'Cambiar el trazado y dejarlo escrito',
+        no,
+        'No se atraviesa un pilar porque el plano lo dibujó hueco.',
+        6,
+      ),
+    ],
+  }),
+  topic({
+    id: '0518-2',
+    title: 'Elabora programas de montaje de las instalaciones eléctricas',
+    idea: 'El programa de montaje ordena las tareas: primero tubos y cajas, después cables, después mecanismos y al final la prueba.',
+    definitions: [
+      { term: 'Programa de montaje', text: 'La lista ordenada de tareas, tiempos y personas.' },
+      { term: 'Predecesora', text: 'La tarea que tiene que acabar antes de empezar la siguiente.' },
+      { term: 'Acopio', text: 'Tener el material en la obra antes del día en que se usa.' },
+    ],
+    formulaIds: [],
+    example: {
+      prompt: 'Hay que cablear, pero los tubos aún no están puestos.',
+      steps: [
+        'El cableado tiene como predecesora la canalización',
+        'Se programa el tubo antes que el cable',
+      ],
+      result: 'El orden evita deshacer trabajo.',
+    },
+    mistakes: [
+      'Pedir el cuadro el último día.',
+      'Poner a dos oficios en el mismo hueco a la misma hora.',
+      'No dejar un hueco para la verificación.',
+    ],
+    quiz: [
+      ask(
+        'Una predecesora es…',
+        'La tarea que va antes',
+        no,
+        'Sin ella, la siguiente no puede empezar bien.',
+        1,
+      ),
+      ask(
+        'El acopio es…',
+        'Tener el material antes de usarlo',
+        no,
+        'Sin material, el programa se para.',
+        2,
+      ),
+      ask(
+        'El cable se tiende…',
+        'Cuando la canalización ya está',
+        no,
+        'El tubo es predecesor del cable.',
+        3,
+      ),
+      ask(
+        'La verificación en el programa va…',
+        'Al final, con tiempo propio',
+        no,
+        'Si no se programa, se entrega sin probar.',
+        4,
+      ),
+      ask(
+        'Dos oficios en el mismo hueco a la vez suelen…',
+        'Estorbarse',
+        no,
+        'El programa separa los tajos.',
+        5,
+      ),
+      ask(
+        'Un programa de montaje no es…',
+        'Un esquema unifilar',
+        no,
+        'El unifilar dice qué se conecta. El programa dice cuándo.',
+        6,
+      ),
+    ],
+  }),
+  topic({
+    id: '0518-3',
+    title: 'Monta instalaciones eléctricas en edificios y en el entorno de edificios',
+    idea: 'Montar es fijar tubos, meter cables, apretar bornas y colocar mecanismos. Cada circuito de vivienda tiene su sección mínima y su automático.',
+    definitions: [
+      {
+        term: 'Circuito C1',
+        text: 'Alumbrado de vivienda. Mínimo 1,5 mm² y automático de 10 A. ITC-BT-25.',
+      },
+      {
+        term: 'Circuito C2',
+        text: 'Tomas de uso general. Mínimo 2,5 mm² y automático de 16 A. ITC-BT-25.',
+      },
+      { term: 'Borna', text: 'El punto donde el cable queda apretado. Si queda floja, calienta.' },
+    ],
+    formulaIds: ['seccion-caida'],
+    example: {
+      prompt: 'Un C2 de 20 m a 16 A, cos φ = 1, cobre a 70 °C (γ = 48) y 6,9 V de caída admisible.',
+      steps: ['S = 2 · L · I · cos φ / (γ · e)', 'S = 2 · 20 · 16 / (48 · 6,9)'],
+      result: 'La cuenta da unos 1,93 mm². El mínimo del C2 es 2,5 mm², así que se pone 2,5.',
+      check: {
+        formulaId: 'seccion-caida',
+        known: { L: 20, I: 16, cos: 1, gamma: 48, e: 6.9 },
+        unknown: 'S',
+        expected: (2 * 20 * 16) / (48 * 6.9),
+      },
+    },
+    mistakes: [
+      'Dejar la borna floja.',
+      'Usar 1,5 mm² en enchufes porque “cabe el cable en el tubo”.',
+      'Mezclar neutros de dos diferenciales.',
+    ],
+    quiz: [
+      ask(
+        'El C1 de una vivienda lleva como mínimo…',
+        '1,5 mm² y 10 A',
+        no,
+        'Es el circuito de alumbrado, ITC-BT-25.',
+        1,
+      ),
+      ask('El C2 lleva como mínimo…', '2,5 mm² y 16 A', no, 'Es el de tomas de uso general.', 2),
+      ask('Una borna floja…', 'Calienta', no, 'El mal contacto es una avería típica.', 3),
+      ask(
+        'La sección por caída usa…',
+        'Longitud, corriente, cos φ, conductividad y voltios admisibles',
+        no,
+        'S = 2 L I cos φ / (γ e) en monofásica.',
+        4,
+      ),
+      ask(
+        'Si la cuenta da 1,93 mm² en un C2…',
+        'Se pone el mínimo de 2,5 mm²',
+        no,
+        'La norma no deja bajar del mínimo del circuito.',
+        5,
+      ),
+      ask(
+        'Los neutros de dos diferenciales…',
+        'No se cruzan',
+        no,
+        'Un neutro cruzado dispara el diferencial.',
+        6,
+      ),
+    ],
+  }),
+  topic({
+    id: '0518-4',
+    title: 'Aplica técnicas de montaje de redes de distribución y alumbrado exterior',
+    idea: 'Fuera del edificio el cable va aéreo o enterrado, con apoyos, arquetas y protecciones distintas a las de un piso.',
+    definitions: [
+      {
+        term: 'Red aérea',
+        text: 'Conductores sobre apoyos. Hay que respetar alturas y distancias.',
+      },
+      {
+        term: 'Red subterránea',
+        text: 'Cable enterrado, normalmente en tubo, con arquetas de paso.',
+      },
+      {
+        term: 'Luminaria',
+        text: 'El conjunto de lámpara, óptica y carcasa del alumbrado exterior.',
+      },
+    ],
+    formulaIds: ['lumenes'],
+    example: {
+      prompt:
+        'Un vial pide 300 lx de proyecto en 20 m², luminarias de 2000 lm, Cu = 0,6 y fm = 0,8.',
+      steps: ['N = E · S / (φ · Cu · fm)', 'N = 300 · 20 / (2000 · 0,6 · 0,8)'],
+      result: '6,25 luminarias. En la obra se redondea al alza y se reparte el plano.',
+      check: {
+        formulaId: 'lumenes',
+        known: { E: 300, S: 20, phi: 2000, cu: 0.6, fm: 0.8 },
+        unknown: 'N',
+        expected: (300 * 20) / (2000 * 0.6 * 0.8),
+      },
+    },
+    mistakes: [
+      'Enterrar un cable de interior sin protección mecánica.',
+      'Apoyar una escalera en un conductor aéreo.',
+      'Usar el método de los lúmenes con un factor de utilización inventado.',
+    ],
+    quiz: [
+      ask(
+        'Una red subterránea suele ir…',
+        'En tubo, con arquetas',
+        no,
+        'El tubo y la arqueta permiten tender y localizar.',
+        1,
+      ),
+      ask(
+        'El método de los lúmenes calcula…',
+        'Cuántas luminarias hacen falta',
+        no,
+        'N = E S / (φ Cu fm).',
+        2,
+      ),
+      ask(
+        'Cu y fm los da…',
+        'El fabricante y el plan de mantenimiento',
+        no,
+        'No son un número fijo del reglamento.',
+        3,
+      ),
+      ask(
+        'Trabajar junto a una línea aérea exige…',
+        'Distancia y, si toca, corte de tensión',
+        no,
+        'Una escalera mal puesta acerca el cuerpo al conductor.',
+        4,
+      ),
+      ask(
+        '300 lx, 20 m², 2000 lm, Cu 0,6 y fm 0,8 dan…',
+        '6,25 luminarias',
+        no,
+        '6000 / 960 = 6,25.',
+        5,
+      ),
+      ask(
+        'El alumbrado exterior no se calcula igual que…',
+        'Un punto de luz de un pasillo de vivienda',
+        no,
+        'Cambia el alcance, la óptica y la normativa de la vía.',
+        6,
+      ),
+    ],
+  }),
+  topic({
+    id: '0518-5',
+    title: 'Verifica el funcionamiento de las instalaciones',
+    idea: 'Verificar es demostrar que la instalación cumple: continuidad, aislamiento, tierra, diferenciales y polaridad, y dejarlo escrito.',
+    definitions: [
+      {
+        term: 'Verificación',
+        text: 'El conjunto de medidas y pruebas antes de dar la instalación por buena.',
+      },
+      {
+        term: 'Aislamiento',
+        text: 'En instalaciones de hasta 500 V, el mínimo habitual que se enseña es 0,5 MΩ. Una sana da mucho más.',
+      },
+      { term: 'Polaridad', text: 'Fase, neutro y tierra cada uno en su borne.' },
+    ],
+    formulaIds: ['esquema-tt'],
+    example: {
+      prompt:
+        'Diferencial de 30 mA y tensión límite de 50 V. ¿Qué resistencia de tierra admite el esquema TT?',
+      steps: ['RA ≤ UL / Ia', 'RA ≤ 50 / 0,03'],
+      result: '1667 Ω como máximo. En la práctica se busca mucho menos.',
+      check: {
+        formulaId: 'esquema-tt',
+        known: { UL: 50, Ia: 0.03 },
+        unknown: 'Ra',
+        expected: 50 / 0.03,
+      },
+    },
+    mistakes: [
+      'Firmar la verificación sin medir.',
+      'Medir aislamiento con los aparatos enchufados.',
+      'Aceptar una tierra de miles de ohmios “porque el diferencial ya cubre”.',
+    ],
+    quiz: [
+      ask(
+        'La verificación se deja…',
+        'Escrita, con los valores medidos',
+        no,
+        'Sin papel, la prueba no existe para un tercero.',
+        1,
+      ),
+      ask(
+        'El aislamiento se mide…',
+        'Sin tensión y sin receptores',
+        no,
+        'Si no, mides el aparato, no el cable.',
+        2,
+      ),
+      ask(
+        'En TT, 50 V y 30 mA dan una RA máxima de…',
+        'Unos 1667 Ω',
+        no,
+        '50 / 0,03. ITC-BT-24.',
+        3,
+      ),
+      ask(
+        'Polaridad correcta quiere decir…',
+        'Fase, neutro y tierra en su sitio',
+        no,
+        'Un neutro donde va la tierra es un defecto grave.',
+        4,
+      ),
+      ask(
+        '0,5 MΩ es…',
+        'Un mínimo de referencia, no una instalación excelente',
+        no,
+        'Una instalación sana suele dar mucho más.',
+        5,
+      ),
+      ask(
+        'El botón de test del diferencial…',
+        'Comprueba que el aparato dispara',
+        no,
+        'No sustituye el ensayo con corriente de falta.',
+        6,
+      ),
+    ],
+  }),
+  topic({
+    id: '0518-6',
+    title: 'Diagnostica averías o disfunciones',
+    idea: 'Diagnosticar es acotar: qué circuito, desde cuándo y si el fallo es franco o aparece con el tiempo.',
+    definitions: [
+      { term: 'Avería franca', text: 'Está siempre: un corto o una fuga clara.' },
+      { term: 'Avería intermitente', text: 'Aparece con calor, humedad o al cabo de un rato.' },
+      {
+        term: 'Síntoma',
+        text: 'Lo que se ve: no hay luz, salta, huele a caliente. No es todavía la causa.',
+      },
+    ],
+    formulaIds: [],
+    example: {
+      prompt: 'El diferencial salta al momento al rearmar.',
+      steps: ['Bajas los automáticos', 'Rearmas el diferencial y subes circuitos de uno en uno'],
+      result: 'El circuito que lo tira es el sospechoso. Luego se separan aparatos y cable.',
+    },
+    mistakes: [
+      'Cambiar el diferencial a la primera, sin aislar circuitos.',
+      'Puente la protección para “seguir trabajando”.',
+      'Mezclar síntoma y causa en el parte.',
+    ],
+    quiz: [
+      ask(
+        'Un síntoma es…',
+        'Lo que se observa, no la causa todavía',
+        no,
+        '“Salta” no dice por qué salta.',
+        1,
+      ),
+      ask(
+        'Un salto al momento sugiere…',
+        'Una fuga o un corto franco',
+        no,
+        'Lo tardío suele ser suma de fugas o calor.',
+        2,
+      ),
+      ask(
+        'El orden útil es…',
+        'Separar circuitos y después aparatos',
+        no,
+        'Así acotas el tramo.',
+        3,
+      ),
+      ask(
+        'Puente una protección…',
+        'Está prohibido como reparación',
+        no,
+        'Dejas la instalación sin la pieza que corta.',
+        4,
+      ),
+      ask(
+        'Una avería que solo sale con lluvia apunta a…',
+        'Humedad en un tramo exterior',
+        no,
+        'El agua cierra un camino que en seco no existe.',
+        5,
+      ),
+      ask(
+        'El parte debe distinguir…',
+        'Síntoma, causa y arreglo',
+        no,
+        'Si no, el siguiente no sabe qué pasó.',
+        6,
+      ),
+    ],
+  }),
+  topic({
+    id: '0518-7',
+    title: 'Repara averías en instalaciones eléctricas',
+    idea: 'Reparar es quitar la causa, reponer el tramo dañado y volver a verificar. No es solo rearmar.',
+    definitions: [
+      {
+        term: 'Reparación',
+        text: 'Dejar el circuito otra vez dentro de norma, no solo que “ahora enciende”.',
+      },
+      {
+        term: 'Empalme',
+        text: 'Unión de conductores. Tiene que ser accesible y con la sección y el aislamiento correctos.',
+      },
+      {
+        term: 'Reposición',
+        text: 'Cambiar la pieza dañada por otra de características iguales o mejores.',
+      },
+    ],
+    formulaIds: [],
+    example: {
+      prompt: 'Una borna quemada en un C2.',
+      steps: [
+        'Cortas tensión con las cinco reglas',
+        'Sustituyes la borna y repones el cobre sano',
+        'Vuelves a apretar y a verificar',
+      ],
+      result: 'El circuito queda documentado y probado, no solo “ya no huele”.',
+    },
+    mistakes: [
+      'Cortar el cobre quemado y dejar menos sección de la debida.',
+      'Aislar un empalme con cinta y esconderlo dentro del tubo.',
+      'Rearmar y marcharse sin medir.',
+    ],
+    quiz: [
+      ask(
+        'Reparar incluye…',
+        'Quitar la causa y verificar otra vez',
+        no,
+        'Rearmar no es reparar.',
+        1,
+      ),
+      ask(
+        'Un empalme debe quedar…',
+        'Accesible, en una caja',
+        no,
+        'Dentro del tubo no se puede revisar.',
+        2,
+      ),
+      ask(
+        'Si el cobre está recocido…',
+        'Se corta hasta el tramo sano',
+        no,
+        'El cobre recocido ya no aprieta bien.',
+        3,
+      ),
+      ask(
+        'La pieza nueva tiene que…',
+        'Igualar o mejorar la característica de la vieja',
+        no,
+        'Un automático de menos calibre puede ser correcto; uno que no proteja, no.',
+        4,
+      ),
+      ask(
+        'Después de la reparación se…',
+        'Vuelve a medir',
+        no,
+        'La verificación cierra el trabajo.',
+        5,
+      ),
+      ask(
+        'Esconder un empalme en el tubo es…',
+        'Una mala reparación',
+        no,
+        'El empalme va en caja.',
+        6,
+      ),
+    ],
+  }),
+  topic({
+    id: '0518-8',
+    title: 'Realiza el mantenimiento preventivo',
+    idea: 'El preventivo se hace antes de que falle: reapriete, limpieza, ensayo del diferencial y revisión térmica de bornas.',
+    definitions: [
+      { term: 'Mantenimiento preventivo', text: 'Tareas periódicas para que la avería no llegue.' },
+      { term: 'Plan de mantenimiento', text: 'Qué se mira, cada cuánto y quién lo firma.' },
+      {
+        term: 'Termografía',
+        text: 'Ver con cámara qué borna o qué automático está más caliente de lo normal.',
+      },
+    ],
+    formulaIds: [],
+    example: {
+      prompt: 'El plan dice: cada año, test de diferenciales y reapriete del cuadro.',
+      steps: [
+        'Se pulsa el test y se anota',
+        'Se reaprietan bornas con el par del fabricante, sin tensión si el plan lo pide',
+      ],
+      result: 'Queda una ficha con fecha y resultado. Si algo no dispara, se sustituye.',
+    },
+    mistakes: [
+      'Hacer el preventivo solo cuando ya hubo fuego.',
+      'Reapretar una borna caliente sin cortar tensión.',
+      'No anotar el resultado del test.',
+    ],
+    quiz: [
+      ask(
+        'El preventivo se hace…',
+        'Antes de la avería, con un calendario',
+        no,
+        'Si esperas al fallo, ya es correctivo.',
+        1,
+      ),
+      ask(
+        'El test del diferencial en el plan sirve para…',
+        'Comprobar que dispara',
+        no,
+        'Un diferencial que no pasa el test no protege.',
+        2,
+      ),
+      ask(
+        'Una borna que la cámara ve caliente…',
+        'Se revisa el apriete y el estado del cobre',
+        no,
+        'El calor delata mal contacto o sobrecarga.',
+        3,
+      ),
+      ask(
+        'El plan de mantenimiento dice…',
+        'Qué, cuándo y quién',
+        no,
+        'Sin eso, cada visita es distinta.',
+        4,
+      ),
+      ask(
+        'Reapretar en tensión, si el plan pide corte, es…',
+        'Saltarse el plan y el riesgo',
+        no,
+        'La ficha manda el método.',
+        5,
+      ),
+      ask(
+        'Si no se anota el test…',
+        'No puedes demostrar que se hizo',
+        no,
+        'El mantenimiento sin registro no se puede seguir.',
+        6,
+      ),
+    ],
+  }),
+]
